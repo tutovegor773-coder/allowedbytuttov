@@ -2,11 +2,8 @@ name: Build IPA
 on: workflow_dispatch
 jobs:
   build:
-    runs-on: macos-15-intel
+    runs-on: macos-15
     timeout-minutes: 30
-    defaults:
-      run:
-        working-directory: SchoolPlanner
     steps:
       - uses: actions/checkout@v4
       - run: brew install xcodegen
@@ -24,4 +21,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: SchoolPlanner-ipa
-          path: SchoolPlanner/SchoolPlanner.ipa
+          path: SchoolPlanner.ipa
